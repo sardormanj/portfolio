@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- TAHRIRLANG: sarlavha va tavsif -->
+<title>Sardorbek Choriboyev — Frontend dasturchi</title>
+<meta name="description" content="Frontend dasturchi portfolio sahifasi">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F7; --ink:#172033; --muted:#52607A; --line:#C9D3E2;
+  --accent:#2B50E6; --accent-ink:#fff; --mark:#F2C94C;
+  --sans:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#121826;--ink:#E8EDF7;--muted:#9AA7BF;--line:#2B3650;--accent:#7C96FF;--accent-ink:#121826;--mark:#F2C94C}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.65 var(--serif);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;font-family:var(--sans);font-weight:500}
+header.top nav{display:flex;gap:1.25rem}
+header.top a{text-decoration:none}
+header.top a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Hero */
+.hero{padding:clamp(2.5rem,8vw,6rem) 0 3rem}
+.hero h1{
+  font-family:var(--sans);margin:0;line-height:.95;letter-spacing:-.03em;
+  font-size:clamp(3rem,11vw,8rem);font-weight:var(--w,700);
+  font-variation-settings:"opsz" 96;transition:font-weight .15s;
+}
+.hero p.lead{max-width:34rem;margin:1.5rem 0 0;font-size:1.25rem}
+.tune{display:flex;align-items:center;gap:.75rem;margin-top:2rem;font:500 .95rem var(--sans);color:var(--muted)}
+.tune input{width:min(14rem,50vw);accent-color:var(--accent)}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem;font-family:var(--sans);font-weight:600}
+.btn{display:inline-block;padding:.7rem 1.25rem;border-radius:.5rem;text-decoration:none;border:2px solid var(--accent)}
+.btn.main{background:var(--accent);color:var(--accent-ink)}
+.btn:hover{filter:brightness(1.1)}
+
+/* Sections */
+section{padding:3rem 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(1.75rem,4vw,2.5rem)/1.1 var(--sans);letter-spacing:-.02em;margin:0 0 1.5rem}
+.about{display:grid;gap:2rem;grid-template-columns:1fr}
+.about p{margin:0 0 1rem;max-width:38rem}
+mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit}
+.skills{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0;list-style:none;font-family:var(--sans);font-weight:500}
+.skills li{padding:.35rem .8rem;border:1.5px solid var(--line);border-radius:999px}
+@media(min-width:48rem){.about{grid-template-columns:1.4fr 1fr}}
+
+/* Projects */
+.proj{list-style:none;margin:0;padding:0}
+.proj li{display:grid;gap:.5rem 2rem;padding:1.5rem 0;border-bottom:1px solid var(--line)}
+.proj li:first-child{padding-top:0}
+.proj h3{font:700 1.5rem/1.2 var(--sans);margin:0}
+.proj p{margin:0;color:var(--muted);max-width:36rem}
+.proj .tech{font:500 .9rem var(--sans);color:var(--muted)}
+.proj .links{display:flex;gap:1rem;font:600 1rem var(--sans)}
+.proj .links a{text-underline-offset:4px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+@media(min-width:48rem){.proj li{grid-template-columns:1fr 1.2fr}.proj .links{grid-column:2}}
+
+/* Contact */
+.contact a.big{display:inline-block;font:700 clamp(1.5rem,5vw,2.75rem)/1.2 var(--sans);letter-spacing:-.02em;word-break:break-all;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:6px}
+.contact ul{display:flex;flex-wrap:wrap;gap:1.25rem;list-style:none;padding:0;margin:1.5rem 0 0;font:600 1rem var(--sans)}
+footer{padding:2rem 0 3rem;color:var(--muted);font:.9rem var(--sans)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <!-- TAHRIRLANG: ismingiz -->
+    <a href="#top" id="top"><strong>Sardorbek C.</strong></a>
+    <nav aria-label="Asosiy menyu">
+      <a href="#about">Men haqimda</a>
+      <a href="#projects">Loyihalar</a>
+      <a href="#contact">Aloqa</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <!-- TAHRIRLANG: ism va qisqa tavsif -->
+      <h1 id="name">Sardorbek Choriboyev</h1>
+      <p class="lead">Frontend dasturchi. Veb-sahifalarni tez, qulay va har qanday ekranda chiroyli ishlaydigan qilib yaratishni oʻrganyapman.</p>
+      <label class="tune">Shrift qalinligi
+        <input type="range" id="weight" min="200" max="800" value="700" step="10">
+      </label>
+      <div class="btns">
+        <a class="btn main" href="#projects">Loyihalarni koʻrish</a>
+        <a class="btn" href="#contact">Bogʻlanish</a>
+      </div>
+    </div>
+
+    <section id="about">
+      <h2>Men haqimda</h2>
+      <div class="about">
+        <div>
+          <!-- TAHRIRLANG: oʻzingiz haqingizda 2-3 ta gap -->
+          <p>Men <mark>Sardorbek</mark>, 17 yoshdaman va frontend dasturchi boʻlishni maqsad qilganman. Hozir noldan boshlayapman va har kuni yangi narsa oʻrganyapman.</p>
+          <p>Oʻrganish jarayonida qilgan loyihalarimni shu sahifaga qoʻshib boraman. Yangi tanishuvlar va maslahatlarga ochiqman.</p>
+        </div>
+        <ul class="skills" aria-label="Texnologiyalar">
+          <!-- TAHRIRLANG: oʻzingiz biladigan texnologiyalar -->
+          <li>HTML (oʻrganyapman)</li><li>CSS (oʻrganyapman)</li><li>JavaScript (keyingi qadam)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Loyihalar</h2>
+      <ul class="proj">
+        <!-- TAHRIRLANG: loyiha tayyor boʻlganda havolalarni qoʻshing, masalan <div class="links"><a href="...">Kod</a></div> -->
+        <li>
+          <div><h3>Shaxsiy portfolio</h3><span class="tech">HTML, CSS, JavaScript</span></div>
+          <p>Aynan shu sahifa. Uni oʻzim tahrirlab, GitHub Pages’da joylashtirdim.</p>
+        </li>
+        <li>
+          <div><h3>Vazifalar roʻyxati</h3><span class="tech">Rejada: JavaScript</span></div>
+          <p>Vazifa qoʻshish, tugatish va oʻchirish mumkin boʻlgan oddiy ilova. Tez orada boshlayman.</p>
+        </li>
+        <li>
+          <div><h3>Kalkulyator</h3><span class="tech">Rejada: HTML, CSS, JavaScript</span></div>
+          <p>Toʻrt amalni bajaradigan, telefonda ham qulay kalkulyator. Navbatdagi loyiha.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Aloqa</h2>
+      <!-- TAHRIRLANG: email va ijtimoiy tarmoqlar -->
+      <a class="big" href="mailto:choriboyevsardor1@gmail.com">choriboyevsardor1@gmail.com</a>
+      <ul>
+        <li><a href="https://t.me/dls_choriboyev1">Telegram</a></li>
+        <li><a href="https://github.com/username">GitHub</a></li>
+        <li><a href="https://linkedin.com/in/username">LinkedIn</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>© <span id="year">2026</span> Sardorbek Choriboyev</footer>
+</div>
+
+<script>
+  var slider = document.getElementById('weight');
+  slider.addEventListener('input', function () {
+    document.getElementById('name').style.setProperty('--w', slider.value);
+  });
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
